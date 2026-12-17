@@ -62,7 +62,8 @@
     "ui",
     "components",
     "promise",
-    "undo"
+    "undo",
+    "progress"
   ],
   "scripts": {
     "build": "tsup && node scripts/use-client.mjs && node scripts/build-css.mjs && node scripts/check-exports.mjs",

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Documentation and live demo
+    url: https://kakahaja07.github.io/toastloom/
+    about: Try every toast type in the playground and copy the code.
   - name: Questions and ideas
     url: https://github.com/Kakahaja07/toastloom/discussions
     about: Ask how to do something, or float an idea before filing it.
