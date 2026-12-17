@@ -1,7 +1,7 @@
 {
   "name": "toastloom",
   "version": "0.1.0",
-  "description": "Beautiful, accessible toast notifications for React. Promise, undo, progress and headless APIs with zero runtime dependencies.",
+  "description": "Accessible toast notifications for React with promise, undo, progress, queue and headless APIs. Zero runtime dependencies, TypeScript, Next.js ready.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -44,11 +44,25 @@
   "keywords": [
     "react",
     "toast",
+    "toasts",
+    "toast-notification",
+    "notifications",
     "notification",
     "snackbar",
+    "alert",
+    "react-toast",
+    "react-notifications",
     "sonner",
+    "react-hot-toast",
     "headless",
-    "accessible"
+    "accessible",
+    "a11y",
+    "typescript",
+    "nextjs",
+    "ui",
+    "components",
+    "promise",
+    "undo"
   ],
   "scripts": {
     "build": "tsup && node scripts/use-client.mjs && node scripts/build-css.mjs && node scripts/check-exports.mjs",
@@ -80,5 +94,6 @@
     "directory": "packages/toastloom"
   },
   "homepage": "https://kakahaja07.github.io/toastloom/",
-  "bugs": "https://github.com/Kakahaja07/toastloom/issues"
+  "bugs": "https://github.com/Kakahaja07/toastloom/issues",
+  "author": "Prashant Sharma (https://hiprashant.com)"
 }
