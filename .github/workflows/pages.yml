@@ -37,7 +37,7 @@ jobs:
           # "/<repo>/" for a project site, "/" for a custom domain or <user>.github.io.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: apps/playground/dist
 
