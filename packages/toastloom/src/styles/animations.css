@@ -1,0 +1,166 @@
+/*
+ * Transitions, not keyframes, so a toast that is interrupted mid-move (a new toast,
+ * a hover, a swipe) retargets from where it is instead of restarting.
+ */
+.tl-toast {
+  --tl-y: calc(var(--tl-dir) * var(--tl-offset) + var(--tl-swipe-y, 0px));
+  transform: translate3d(var(--tl-swipe-x, 0px), var(--tl-y), 0) scale(var(--tl-scale));
+  transition:
+    transform var(--tl-enter-duration) var(--tl-ease),
+    opacity var(--tl-enter-duration) var(--tl-ease),
+    height var(--tl-enter-duration) var(--tl-ease),
+    visibility 0s;
+}
+.tl-body {
+  transition: opacity var(--tl-enter-duration) var(--tl-ease);
+}
+
+/* Enter from the screen edge. Toasts revealed from the queue fade in at their slot. */
+.tl-toast[data-mounted="false"] {
+  opacity: 0;
+}
+.tl-toast[data-mounted="false"][data-front="true"] {
+  transform: translate3d(0, calc(var(--tl-dir) * -100%), 0) scale(var(--tl-scale));
+}
+
+/* Collapsed: cards behind the front one show only their edge. */
+.tl-toast[data-expanded="false"][data-front="false"][data-removed="false"] .tl-body {
+  opacity: 0;
+}
+
+.tl-toast[data-queued="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--tl-enter-duration) var(--tl-ease),
+    opacity var(--tl-enter-duration) var(--tl-ease),
+    height var(--tl-enter-duration) var(--tl-ease),
+    visibility 0s linear var(--tl-enter-duration);
+}
+
+/* Exits are quicker than entrances. */
+.tl-toast[data-removed="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--tl-y) - var(--tl-dir) * 30%), 0) scale(var(--tl-scale));
+  transition-duration: var(--tl-exit-duration);
+  transition-timing-function: var(--tl-ease-out);
+}
+.tl-toast[data-swipe-out="down"] {
+  transform: translate3d(var(--tl-swipe-x, 0px), calc(var(--tl-y) + 100%), 0) scale(var(--tl-scale));
+}
+.tl-toast[data-swipe-out="up"] {
+  transform: translate3d(var(--tl-swipe-x, 0px), calc(var(--tl-y) - 100%), 0) scale(var(--tl-scale));
+}
+.tl-toast[data-swipe-out="left"] {
+  transform: translate3d(calc(var(--tl-swipe-x, 0px) - 100%), var(--tl-y), 0) scale(var(--tl-scale));
+}
+.tl-toast[data-swipe-out="right"] {
+  transform: translate3d(calc(var(--tl-swipe-x, 0px) + 100%), var(--tl-y), 0) scale(var(--tl-scale));
+}
+
+/* The finger leads; no easing while dragging. */
+.tl-toast[data-swiping="true"] {
+  transition: none;
+  user-select: none;
+}
+
+/* Loading to success: the icon and text blur across instead of snapping. */
+.tl-icon[data-swap] {
+  animation: tl-icon-swap 320ms var(--tl-ease-out);
+}
+.tl-content[data-swap] {
+  animation: tl-content-swap 260ms var(--tl-ease-out);
+}
+@keyframes tl-icon-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(3px);
+  }
+}
+@keyframes tl-content-swap {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.tl-spinner {
+  animation: tl-spin 700ms linear infinite;
+}
+@keyframes tl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tl-progress-fill {
+  transition: transform 240ms var(--tl-ease-out);
+}
+.tl-progress[data-indeterminate="true"] .tl-progress-fill {
+  animation: tl-indeterminate 1.3s var(--tl-ease) infinite;
+}
+@keyframes tl-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.tl-progress[data-indeterminate="true"] .tl-progress-fill:dir(rtl) {
+  animation-direction: reverse;
+}
+
+.tl-countdown {
+  animation: tl-countdown linear forwards;
+}
+.tl-toaster[data-paused="true"] .tl-countdown {
+  animation-play-state: paused;
+}
+@keyframes tl-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Reduced motion: toasts fade in place. Nothing slides or scales. */
+@media (prefers-reduced-motion: reduce) {
+  .tl-icon[data-swap],
+  .tl-content[data-swap] {
+    animation-name: tl-fade;
+  }
+  @keyframes tl-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Dragging still follows the finger: that is direct manipulation, not animation. */
+  .tl-toast,
+  .tl-toast[data-mounted="false"][data-front="true"] {
+    transform: translate3d(var(--tl-swipe-x, 0px), var(--tl-y), 0) scale(var(--tl-scale));
+  }
+  .tl-toast[data-removed="true"],
+  .tl-toast[data-swipe-out] {
+    transform: translate3d(var(--tl-swipe-x, 0px), var(--tl-y), 0) scale(var(--tl-scale));
+  }
+  .tl-toast,
+  .tl-toast[data-queued="true"],
+  .tl-toast[data-removed="true"] {
+    transition-property: opacity, visibility;
+  }
+  .tl-progress[data-indeterminate="true"] .tl-progress-fill {
+    width: 100%;
+    animation: tl-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes tl-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}

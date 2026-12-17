@@ -1,0 +1,363 @@
+.tl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Stack ---------- */
+
+.tl-toaster {
+  position: fixed;
+  z-index: 999999;
+  box-sizing: border-box;
+  width: clamp(var(--tl-min-width), var(--tl-width), var(--tl-max-width));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  font-family: var(--tl-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tl-toaster[data-y-position="top"] {
+  top: calc(var(--tl-offset-edge) + env(safe-area-inset-top, 0px));
+}
+.tl-toaster[data-y-position="bottom"] {
+  bottom: calc(var(--tl-offset-edge) + env(safe-area-inset-bottom, 0px));
+}
+.tl-toaster[data-x-position="left"] {
+  left: calc(var(--tl-offset-edge) + env(safe-area-inset-left, 0px));
+}
+.tl-toaster[data-x-position="right"] {
+  right: calc(var(--tl-offset-edge) + env(safe-area-inset-right, 0px));
+}
+.tl-toaster[data-x-position="center"] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---------- Toast shell ---------- */
+
+.tl-toast {
+  --tl-accent: var(--tl-text);
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  height: var(--tl-height, auto);
+  pointer-events: auto;
+  touch-action: none;
+  outline: none;
+  color: var(--tl-text);
+}
+.tl-toaster[data-y-position="top"] .tl-toast {
+  --tl-dir: 1;
+  top: 0;
+  transform-origin: top center;
+}
+.tl-toaster[data-y-position="bottom"] .tl-toast {
+  --tl-dir: -1;
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+/* Keeps hover alive across the gap between spread-out toasts. */
+.tl-toast::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--tl-gap) + 1px);
+}
+.tl-toaster[data-y-position="top"] .tl-toast::after {
+  top: 100%;
+}
+.tl-toaster[data-y-position="bottom"] .tl-toast::after {
+  bottom: 100%;
+}
+
+.tl-toast[data-styled="true"] {
+  border-radius: var(--tl-radius);
+  background: var(--tl-bg);
+  box-shadow: inset 0 0 0 1px var(--tl-border), var(--tl-shadow);
+}
+
+.tl-toast:focus-visible {
+  outline: 2px solid var(--tl-focus);
+  outline-offset: 2px;
+}
+
+.tl-toast[data-type="success"] {
+  --tl-accent: var(--tl-success);
+}
+.tl-toast[data-type="error"] {
+  --tl-accent: var(--tl-error);
+}
+.tl-toast[data-type="warning"] {
+  --tl-accent: var(--tl-warning);
+}
+.tl-toast[data-type="info"] {
+  --tl-accent: var(--tl-info);
+}
+.tl-toast[data-type="loading"] {
+  --tl-accent: var(--tl-text);
+}
+
+/* ---------- Rich colors ---------- */
+
+.tl-toast[data-rich-colors="true"][data-type="success"] {
+  --tl-bg: var(--tl-success-bg);
+  --tl-border: var(--tl-success-border);
+  --tl-text: var(--tl-success-text);
+}
+.tl-toast[data-rich-colors="true"][data-type="error"] {
+  --tl-bg: var(--tl-error-bg);
+  --tl-border: var(--tl-error-border);
+  --tl-text: var(--tl-error-text);
+}
+.tl-toast[data-rich-colors="true"][data-type="warning"] {
+  --tl-bg: var(--tl-warning-bg);
+  --tl-border: var(--tl-warning-border);
+  --tl-text: var(--tl-warning-text);
+}
+.tl-toast[data-rich-colors="true"][data-type="info"] {
+  --tl-bg: var(--tl-info-bg);
+  --tl-border: var(--tl-info-border);
+  --tl-text: var(--tl-info-text);
+}
+.tl-toast[data-rich-colors="true"]:is([data-type="success"], [data-type="error"], [data-type="warning"], [data-type="info"]) {
+  --tl-muted: var(--tl-text);
+  --tl-button-bg: var(--tl-text);
+  --tl-button-text: var(--tl-bg);
+  --tl-cancel-bg: transparent;
+  --tl-cancel-text: var(--tl-text);
+  --tl-close-hover: color-mix(in srgb, var(--tl-text) 10%, transparent);
+}
+.tl-toast[data-rich-colors="true"] .tl-description {
+  opacity: 0.82;
+}
+
+/* ---------- Content ---------- */
+
+.tl-body {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.tl-toast[data-styled="true"] .tl-body {
+  padding: var(--tl-padding-y) var(--tl-padding-x);
+}
+
+/* The icon sits on the title's first line, whatever the line height. */
+.tl-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tl-icon-size);
+  height: 20px;
+  color: var(--tl-accent);
+}
+.tl-icon > svg {
+  width: var(--tl-icon-size);
+  height: var(--tl-icon-size);
+}
+
+.tl-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.tl-title {
+  font-size: var(--tl-title-size);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.006em;
+  overflow-wrap: anywhere;
+}
+.tl-description {
+  color: var(--tl-muted);
+  font-size: var(--tl-description-size);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.tl-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-self: center;
+  margin-inline-start: 2px;
+}
+
+.tl-button {
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--tl-button-radius);
+  font-family: var(--tl-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.003em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--tl-ease-out), background-color 150ms ease;
+}
+.tl-button[data-action] {
+  background: var(--tl-button-bg);
+  color: var(--tl-button-text);
+}
+.tl-button[data-cancel] {
+  background: var(--tl-cancel-bg);
+  color: var(--tl-cancel-text);
+}
+
+/* Close sits on the card's corner and shows on hover or focus, so it never crowds the content. */
+.tl-close {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tl-bg);
+  box-shadow: 0 0 0 1px var(--tl-border), 0 1px 2px hsl(240 10% 10% / 0.08);
+  color: var(--tl-muted);
+  cursor: pointer;
+  opacity: 0;
+  translate: 35% -35%;
+  transition: opacity 150ms ease, transform 160ms var(--tl-ease-out), color 150ms ease,
+    background-color 150ms ease;
+}
+.tl-close:dir(rtl) {
+  translate: -35% -35%;
+}
+/* A 32px hit area around the 20px button. */
+.tl-close::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.tl-close > svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.25;
+}
+.tl-toast:hover .tl-close,
+.tl-toast:focus-within .tl-close {
+  opacity: 1;
+}
+@media (hover: none) {
+  .tl-close {
+    opacity: 1;
+  }
+}
+.tl-toast[data-front="false"][data-expanded="false"] .tl-close,
+.tl-toast[data-queued="true"] .tl-close {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tl-button:focus-visible,
+.tl-close:focus-visible {
+  outline: 2px solid var(--tl-focus);
+  outline-offset: 2px;
+}
+.tl-button:active {
+  transform: scale(0.97);
+}
+.tl-close:active {
+  transform: scale(0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tl-button[data-action]:hover {
+    background: color-mix(in srgb, var(--tl-button-bg) 86%, var(--tl-bg));
+  }
+  .tl-button[data-cancel]:hover {
+    background: color-mix(in srgb, var(--tl-cancel-bg) 80%, var(--tl-text) 8%);
+  }
+  .tl-close:hover {
+    background: var(--tl-cancel-bg);
+    color: var(--tl-text);
+  }
+}
+
+/* ---------- Loading, progress, countdown ---------- */
+
+.tl-spinner {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  border: 1.75px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+
+.tl-progress {
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--tl-track);
+}
+.tl-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tl-accent);
+  transform-origin: left center;
+}
+.tl-progress-fill:dir(rtl) {
+  transform-origin: right center;
+}
+.tl-progress[data-indeterminate="true"] .tl-progress-fill {
+  width: 40%;
+}
+
+.tl-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tl-accent);
+  opacity: 0.35;
+  transform-origin: left center;
+}
+.tl-countdown:dir(rtl) {
+  transform-origin: right center;
+}
+
+/* ---------- Phones: full width, clear of notches and gesture bars ---------- */
+
+@media (max-width: 600px) {
+  .tl-toaster[data-x-position] {
+    left: calc(var(--tl-offset-mobile) + env(safe-area-inset-left, 0px));
+    right: calc(var(--tl-offset-mobile) + env(safe-area-inset-right, 0px));
+    width: auto;
+    transform: none;
+  }
+  .tl-toaster[data-y-position="top"] {
+    top: calc(var(--tl-offset-mobile) + env(safe-area-inset-top, 0px));
+  }
+  .tl-toaster[data-y-position="bottom"] {
+    bottom: calc(var(--tl-offset-mobile) + env(safe-area-inset-bottom, 0px));
+  }
+}

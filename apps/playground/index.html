@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Toastloom: toasts for React</title>
+    <meta
+      name="description"
+      content="Promise, undo and progress toasts for React that stack, queue and pause on their own. 6.6 KB, zero dependencies, accessible."
+    />
+    <meta name="keywords" content="react toast, react notifications, toast library, sonner alternative, nextjs toast" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Toastloom" />
+    <meta property="og:title" content="Toastloom: toasts for React" />
+    <meta property="og:description" content="Promise, undo and progress toasts for React. 6.6 KB, zero dependencies." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Toastloom: toasts for React" />
+    <meta name="twitter:description" content="Promise, undo and progress toasts for React. 6.6 KB, zero dependencies." />
+    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before first paint so visitors never see the wrong one flash.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("toastloom-site-theme") === "light" ? "light" : "dark";
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

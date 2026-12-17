@@ -1,0 +1,15 @@
+name: Integration request
+description: Help using Toastloom with a framework, router, form or data library.
+labels: [feature]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Framework or library
+      placeholder: Remix, TanStack Query, react-hook-form…
+    validations: { required: true }
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+    validations: { required: true }

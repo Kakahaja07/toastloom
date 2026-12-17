@@ -1,0 +1,20 @@
+/* Every visual value is a variable: override any of them on .tl-toaster or a toast. */
+.tl-toaster {
+  --tl-width: 356px;
+  --tl-min-width: 280px;
+  --tl-max-width: 420px;
+  --tl-radius: 12px;
+  --tl-button-radius: 7px;
+  --tl-padding-y: 14px;
+  --tl-padding-x: 16px;
+  --tl-icon-size: 18px;
+  /* Toasts take the app's font (Geist, Inter, Allo…). Set this to pin one. */
+  --tl-font: inherit;
+  --tl-title-size: 13.5px;
+  --tl-description-size: 13px;
+
+  --tl-enter-duration: 280ms;
+  --tl-exit-duration: 200ms;
+  --tl-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --tl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

@@ -1,0 +1,21 @@
+name: Bug report
+description: Something in Toastloom does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations: { required: true }
+  - type: input
+    id: repro
+    attributes:
+      label: Reproduction
+      description: A StackBlitz or CodeSandbox link, or a small repository.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: toastloom 0.1.0, React 19.1, Next.js 15.3, Chrome 142
+    validations: { required: true }

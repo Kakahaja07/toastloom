@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - name: Bundle size budget
+        run: pnpm size
+      - name: Install the packed tarball in a clean project
+        run: |
+          cd packages/toastloom && npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/smoke" && cd "$RUNNER_TEMP/smoke"
+          npm init -y >/dev/null
+          npm install "$RUNNER_TEMP"/toastloom-*.tgz react react-dom
+          node --input-type=module -e '
+            import { Toaster, toast } from "toastloom";
+            import * as headless from "toastloom/headless";
+            import { createRequire } from "node:module";
+            import { renderToString } from "react-dom/server";
+            import { createElement } from "react";
+            const require = createRequire(import.meta.url);
+            if (require("toastloom").toast.store !== require("toastloom/headless").defaultStore) throw new Error("CJS entries do not share a store");
+            if (toast.store !== headless.defaultStore) throw new Error("ESM entries do not share a store");
+            require.resolve("toastloom/styles.css");
+            if (!renderToString(createElement(Toaster)).includes("Notifications")) throw new Error("SSR render failed");
+            console.log("tarball ok");
+          '
+
+  react-versions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ["18.2.0", "18.3.1", "19"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Use React ${{ matrix.react }}
+        run: |
+          major="${{ matrix.react }}"; major="${major%%.*}"
+          pnpm --filter toastloom add -D react@${{ matrix.react }} react-dom@${{ matrix.react }} @types/react@$major @types/react-dom@$major
+      - run: pnpm --filter toastloom typecheck
+      - run: pnpm --filter toastloom test

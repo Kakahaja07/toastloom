@@ -1,0 +1,14 @@
+name: Performance issue
+description: Slow rendering, dropped frames, memory growth or bundle size.
+labels: [performance]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is slow
+      description: Include numbers if you have them (profiler traces, bundle reports).
+    validations: { required: true }
+  - type: input
+    id: repro
+    attributes:
+      label: Reproduction

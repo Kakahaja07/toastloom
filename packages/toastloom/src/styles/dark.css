@@ -1,0 +1,69 @@
+/* Dark is its own palette, not inverted light: lighter surfaces sit higher, accents lose saturation. */
+.tl-toaster[data-theme="dark"] {
+  --tl-bg: hsl(240 5% 10%);
+  --tl-border: hsl(240 4% 18%);
+  --tl-text: hsl(0 0% 96%);
+  --tl-muted: hsl(240 5% 65%);
+  --tl-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 1px 2px hsl(0 0% 0% / 0.4), 0 12px 32px -8px hsl(0 0% 0% / 0.6);
+  --tl-focus: hsl(212 100% 65%);
+
+  --tl-button-bg: hsl(0 0% 96%);
+  --tl-button-text: hsl(240 6% 10%);
+  --tl-cancel-bg: hsl(240 4% 18%);
+  --tl-cancel-text: hsl(240 5% 84%);
+  --tl-close-hover: hsl(240 4% 18%);
+  --tl-track: hsl(240 4% 20%);
+  --tl-fill: hsl(0 0% 96%);
+
+  --tl-success: hsl(146 60% 52%);
+  --tl-error: hsl(339 85% 66%);
+  --tl-warning: hsl(40 90% 60%);
+  --tl-info: hsl(212 95% 68%);
+
+  --tl-success-bg: hsl(146 40% 11%);
+  --tl-success-border: hsl(146 40% 20%);
+  --tl-success-text: hsl(146 60% 74%);
+  --tl-error-bg: hsl(339 40% 12%);
+  --tl-error-border: hsl(339 40% 24%);
+  --tl-error-text: hsl(339 85% 82%);
+  --tl-warning-bg: hsl(40 40% 11%);
+  --tl-warning-border: hsl(40 40% 22%);
+  --tl-warning-text: hsl(40 90% 76%);
+  --tl-info-bg: hsl(212 40% 12%);
+  --tl-info-border: hsl(212 40% 24%);
+  --tl-info-text: hsl(212 95% 82%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tl-toaster[data-theme="system"] {
+    --tl-bg: hsl(240 5% 10%);
+    --tl-border: hsl(240 4% 18%);
+    --tl-text: hsl(0 0% 96%);
+    --tl-muted: hsl(240 5% 65%);
+    --tl-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 1px 2px hsl(0 0% 0% / 0.4), 0 12px 32px -8px hsl(0 0% 0% / 0.6);
+    --tl-focus: hsl(212 100% 65%);
+    --tl-button-bg: hsl(0 0% 96%);
+    --tl-button-text: hsl(240 6% 10%);
+    --tl-cancel-bg: hsl(240 4% 18%);
+    --tl-cancel-text: hsl(240 5% 84%);
+    --tl-close-hover: hsl(240 4% 18%);
+    --tl-track: hsl(240 4% 20%);
+    --tl-fill: hsl(0 0% 96%);
+    --tl-success: hsl(146 60% 52%);
+    --tl-error: hsl(339 85% 66%);
+    --tl-warning: hsl(40 90% 60%);
+    --tl-info: hsl(212 95% 68%);
+    --tl-success-bg: hsl(146 40% 11%);
+    --tl-success-border: hsl(146 40% 20%);
+    --tl-success-text: hsl(146 60% 74%);
+    --tl-error-bg: hsl(339 40% 12%);
+    --tl-error-border: hsl(339 40% 24%);
+    --tl-error-text: hsl(339 85% 82%);
+    --tl-warning-bg: hsl(40 40% 11%);
+    --tl-warning-border: hsl(40 40% 22%);
+    --tl-warning-text: hsl(40 90% 76%);
+    --tl-info-bg: hsl(212 40% 12%);
+    --tl-info-border: hsl(212 40% 24%);
+    --tl-info-text: hsl(212 95% 82%);
+  }
+}

@@ -1,0 +1,36 @@
+.tl-toaster[data-theme="light"],
+.tl-toaster[data-theme="system"] {
+  --tl-bg: #ffffff;
+  --tl-border: hsl(240 6% 91%);
+  --tl-text: hsl(240 6% 10%);
+  --tl-muted: hsl(240 4% 42%);
+  --tl-shadow: 0 1px 2px hsl(240 10% 10% / 0.04), 0 4px 12px -2px hsl(240 10% 10% / 0.07),
+    0 16px 32px -12px hsl(240 10% 10% / 0.12);
+  --tl-focus: hsl(212 100% 47%);
+
+  --tl-button-bg: hsl(240 6% 10%);
+  --tl-button-text: #ffffff;
+  --tl-cancel-bg: hsl(240 5% 94%);
+  --tl-cancel-text: hsl(240 5% 26%);
+  --tl-close-hover: hsl(240 5% 94%);
+  --tl-track: hsl(240 5% 92%);
+  --tl-fill: hsl(240 6% 10%);
+
+  --tl-success: hsl(146 79% 32%);
+  --tl-error: hsl(339 90% 46%);
+  --tl-warning: hsl(37 74% 40%);
+  --tl-info: hsl(212 100% 45%);
+
+  --tl-success-bg: hsl(146 70% 96%);
+  --tl-success-border: hsl(146 60% 86%);
+  --tl-success-text: hsl(146 79% 24%);
+  --tl-error-bg: hsl(339 92% 97%);
+  --tl-error-border: hsl(339 90% 90%);
+  --tl-error-text: hsl(339 90% 36%);
+  --tl-warning-bg: hsl(48 96% 95%);
+  --tl-warning-border: hsl(37 90% 82%);
+  --tl-warning-text: hsl(37 74% 28%);
+  --tl-info-bg: hsl(212 92% 97%);
+  --tl-info-border: hsl(212 90% 89%);
+  --tl-info-text: hsl(212 100% 34%);
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+*.tgz
+playwright-report
+test-results
+packages/toastloom/README.md
+packages/toastloom/LICENSE
+packages/toastloom/NOTICE.md
+.claude/

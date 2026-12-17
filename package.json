@@ -1,0 +1,21 @@
+{
+  "name": "toastloom-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "build": "pnpm --filter toastloom build",
+    "dev": "pnpm --filter playground dev",
+    "test": "pnpm --filter toastloom test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "size": "pnpm --filter toastloom size",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@changesets/cli": "^2.29.0",
+    "typescript": "^5.9.0"
+  }
+}

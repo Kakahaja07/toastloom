@@ -1,0 +1,14 @@
+name: Documentation
+description: Something in the docs is missing, wrong or unclear.
+labels: [documentation]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page or section
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+    validations: { required: true }
