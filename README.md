@@ -1,8 +1,15 @@
 # Toastloom
 
-Beautiful notifications. Powerful interactions.
+Accessible toast notifications for React. Promise, undo, progress, queue and headless APIs, zero runtime dependencies.
 
-**[Live demo and playground](https://kakahaja07.github.io/toastloom/)**
+[![npm version](https://img.shields.io/npm/v/toastloom.svg)](https://www.npmjs.com/package/toastloom)
+[![npm downloads](https://img.shields.io/npm/dm/toastloom.svg)](https://www.npmjs.com/package/toastloom)
+[![license](https://img.shields.io/npm/l/toastloom.svg)](https://github.com/Kakahaja07/toastloom/blob/main/LICENSE)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/toastloom)](https://bundlephobia.com/package/toastloom)
+
+**[Live demo and playground](https://kakahaja07.github.io/toastloom/)** · **[npm](https://www.npmjs.com/package/toastloom)** · **[GitHub](https://github.com/Kakahaja07/toastloom)**
+
+Built by [Prashant Sharma](https://hiprashant.com).
 
 Toasts for React that handle promises, undo and progress, stack and queue on their own, and stay accessible. Zero runtime dependencies, about 6.5 KB of JS and 4 KB of CSS gzipped.
 
