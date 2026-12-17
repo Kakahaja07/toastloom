@@ -73,8 +73,6 @@ Issues labelled [`good first issue`](https://github.com/Kakahaja07/toastloom/lab
 
 Releases are automated with [Changesets](https://github.com/changesets/changesets). When pull requests with changesets land on `main`, the Release workflow opens a "Version packages" pull request that bumps the version and updates [the changelog](packages/toastloom/CHANGELOG.md). Merging it publishes to npm with provenance.
 
-The workflow only runs once a maintainer has set up npm publishing and set the repository variable `RELEASE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables).
-
 ## Code of conduct
 
 Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

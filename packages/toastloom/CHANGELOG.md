@@ -1,5 +1,9 @@
 # toastloom
 
+## 0.1.1
+
+- Clearer package description, more search keywords and author metadata on npm.
+
 ## 0.1.0
 
 First release.

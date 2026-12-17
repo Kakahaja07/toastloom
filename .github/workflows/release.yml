@@ -13,8 +13,6 @@ permissions:
 
 jobs:
   release:
-    # Skipped until npm publishing is set up: then set the repository variable RELEASE_ENABLED to "true".
-    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
