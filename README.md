@@ -11,7 +11,7 @@ Accessible toast notifications for React. Promise, undo, progress, queue and hea
 
 [![npm version](https://img.shields.io/npm/v/toastloom.svg)](https://www.npmjs.com/package/toastloom)
 [![npm downloads](https://img.shields.io/npm/dm/toastloom.svg)](https://www.npmjs.com/package/toastloom)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/toastloom)](https://bundlephobia.com/package/toastloom)
+![bundle size](https://img.shields.io/badge/gzip-6.6%20KB-brightgreen)
 [![CI](https://github.com/Kakahaja07/toastloom/actions/workflows/ci.yml/badge.svg)](https://github.com/Kakahaja07/toastloom/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/Kakahaja07/toastloom?color=blue)](https://github.com/Kakahaja07/toastloom/blob/main/LICENSE)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
