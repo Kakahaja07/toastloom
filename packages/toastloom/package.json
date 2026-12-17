@@ -1,6 +1,6 @@
 {
   "name": "toastloom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible toast notifications for React with promise, undo, progress, queue and headless APIs. Zero runtime dependencies, TypeScript, Next.js ready.",
   "license": "MIT",
   "type": "module",
@@ -63,7 +63,11 @@
     "components",
     "promise",
     "undo",
-    "progress"
+    "react-notification",
+    "react-component",
+    "react-toastify",
+    "push",
+    "message"
   ],
   "scripts": {
     "build": "tsup && node scripts/use-client.mjs && node scripts/build-css.mjs && node scripts/check-exports.mjs",
